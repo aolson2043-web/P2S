@@ -55,3 +55,20 @@
 /* Fourthwall product photo: black embroidered P2S ruck patch. */
 .gear-art-patch{background:radial-gradient(ellipse at center,#263746,#111b25 76%)}
 .gear-art-patch img{object-fit:contain}
+
+/* P2S release: use small caps on headings while keeping the original text. */
+body :is(h1,h2,h3,h4,h5,h6),
+body :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span,a),
+.action-banner p {
+  font-variant-caps: small-caps;
+  text-transform: none;
+}
+img[src="/assets/p2s-emblem-transparent.webp"] {
+  background: transparent;
+  border-radius: 0;
+  object-fit: contain;
+}
+.pro-plans {margin:12px 0 20px}
+.pro-plans div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.pro-plans dt {color:var(--muted)}
+.pro-plans dd {margin:0;color:white;font-weight:750;font-variant-numeric:tabular-nums}
