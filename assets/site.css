@@ -72,3 +72,15 @@ img[src="/assets/p2s-emblem-transparent.webp"] {
 .pro-plans div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .pro-plans dt {color:var(--muted)}
 .pro-plans dd {margin:0;color:white;font-weight:750;font-variant-numeric:tabular-nums}
+
+/* Squared-off sans serif for everyday headings; stencil reserved for main page titles. */
+@font-face{font-family:"Saira";src:url("./fonts/saira-600.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Saira";src:url("./fonts/saira-700.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Saira Stencil One";src:url("./fonts/saira-stencil-one-400.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+:root{--display:"Saira","Arial Narrow",sans-serif}
+body :is(h1,h2,h3,h4,h5,h6){font-family:var(--display);font-weight:600;letter-spacing:-.015em}
+body :is(h1,h2){font-weight:700}
+body h1{font-size:clamp(38px,5.3vw,76px);overflow-wrap:break-word}
+body :is(.fitness-hero,.page-hero,.legal-hero) h1{font-family:"Saira Stencil One",var(--display);font-weight:400;letter-spacing:0;line-height:1.1}
+.action-banner p{font-weight:700}
+#gps-route{scroll-margin-top:110px}
