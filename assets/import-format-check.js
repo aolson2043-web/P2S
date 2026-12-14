@@ -29,11 +29,12 @@ export function checkImportFormat(raw) {
       if (/^(?:rest|off|recovery)(?: day)?$/i.test(dh[2])) errors.push(`${label}: P2S skips a plain rest/off/recovery heading. Ask how to map the source schedule before generating the file.`);
       continue;
     }
-    if (text===header) {if(!day)errors.push(`${label}: the table header needs a numbered day heading.`);haveHeader=true;continue;}
+    if (text===header||text===header+'\tWeight'||text===header+'\tWeight\tWorking Sets') {if(!day)errors.push(`${label}: the table header needs a numbered day heading.`);haveHeader=true;continue;}
     if (!day || !haveHeader) {errors.push(`${label}: expected a week heading, day heading, or the exact tab-separated Exercise / Sets / Reps / Rest / Notes header.`);continue;}
     const cells=text.split('\t').map(v=>v.trim());
-    if(cells.length!==5) {errors.push(`${label}: expected 5 tab-separated columns; found ${cells.length}.`);continue;}
-    const [name,sets,reps,rest,notes]=cells;
+    if(cells.length!==5&&cells.length!==6&&cells.length!==7) {errors.push(`${label}: expected 5 columns, 6 with Weight, or 7 with Working Sets; found ${cells.length}.`);continue;}
+    const [name,sets,reps,rest,notes,weight]=cells;
+    if(weight&&weight!=='-'&&(!Number.isFinite(Number(weight))||Number(weight)<0))errors.push(`${label}: Weight must be a nonnegative number in your P2S profile units, or -.`);
     if(cells.some(v=>!v))errors.push(`${label}: fill all five columns; use - for empty notes.`);
     if(!/^\d+$/.test(sets)||Number(sets)<1||Number(sets)>12)errors.push(`${label}: working sets must be an integer from 1 to 12.`);
     if(!name||/^\d+[a-z]?[.)]\s/i.test(name))errors.push(`${label}: use an exercise name without list numbering.`);
@@ -70,7 +71,7 @@ export function checkImportFormat(raw) {
     if(parsed.sets!==Number(row[1]))errors.push(`${row[0]}: the detected set count differs from the file.`);
     if(parsed.target==='Complete')errors.push(`${row[0]}: the rep, duration or distance target was not recognized. Ask the AI to clarify the prescription before importing.`);
     const rest=row[3].match(/^(\d+(?:\.\d+)?)\s*(sec|secs|seconds|min|mins|minutes)$/i);
-    if(rest){const seconds=Math.round(Number(rest[1])*(/^min/i.test(rest[2])?60:1));if(parsed.restSeconds!==seconds)errors.push(`${row[0]}: the rest timer did not parse as specified.`);}
+    if(rest){const seconds=Math.round(Number(rest[1])*(/^min/i.test(rest[2])?60:1));if(seconds>3600)errors.push(`${row[0]}: rest exceeds the supported 3600 seconds.`);if(parsed.restSeconds!==seconds)errors.push(`${row[0]}: the rest timer did not parse as specified.`);}
     if(parsed.needsReview&&!/^Ruck$/i.test(row[0]))warnings.push(`Review ${row[0]} in P2S: it may be a custom movement or need prescription review.`);
   });
   return {errors:[...new Set(errors)],warnings:[...new Set(warnings)],plan,weeks};
