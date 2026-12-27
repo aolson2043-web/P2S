@@ -1,0 +1,20 @@
+/* Keep the campaign within existing cards; no oversized header banner. */
+[data-newyear-offer][hidden], [data-regular-pricing][hidden] { display: none !important; }
+.newyear-teaser { margin: 0 0 20px; padding: 10px 14px; border-left: 3px solid #f8a808; background: #101b28; font-size: 15px; line-height: 1.6; }
+.newyear-teaser a, .offer-summary a { color: #f8a808; text-decoration: underline; text-underline-offset: 3px; }
+.newyear-pricing { margin: 0 0 22px; }
+.newyear-pricing .offer-heading { color: #f8a808; font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+.newyear-pricing .offer-deadline, .newyear-pricing .offer-note { color: var(--muted, #b1bdcc); font-size: 14px; line-height: 1.6; margin: 8px 0; }
+.offer-plans { margin: 12px 0; }
+.offer-plans > div { padding: 12px 0; border-bottom: 1px solid var(--line, #293443); }
+.offer-plans dt { color: var(--ink, #f6f8fc); font-size: 16px; font-weight: 600; }
+.offer-plans dd { margin: 4px 0 0; color: #f8a808; font-size: 22px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.offer-plans dd small { display: block; margin-top: 3px; color: var(--muted, #b1bdcc); font-size: 14px; font-weight: 400; }
+.offer-code { display: inline-block; color: #f6f8fc; background: #080d13; border: 1px dashed #0a84ff; border-radius: 4px; padding: 2px 7px; font-family: ui-monospace, monospace; font-weight: 700; letter-spacing: .04em; user-select: all; }
+.offer-summary { display: block; margin-top: 10px; font-size: 14px; line-height: 1.7; }
+.app-download-card .download-copy > .p2s-pricing { max-width: 590px; }
+.app-download-card .newyear-pricing .offer-heading { font-size: 16px; }
+@media (max-width: 580px) {
+  .offer-plans dd { font-size: 21px; }
+  .newyear-teaser { font-size: 14px; }
+}
