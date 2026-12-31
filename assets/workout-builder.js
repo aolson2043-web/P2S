@@ -7,7 +7,7 @@ const button=(text,fn,cls='button button-outline')=>{const e=el('button',text,cl
 function status(text){$('draft-status').textContent=text;}
 try{const raw=localStorage.getItem(key);if(raw){const p=JSON.parse(raw);if(p.version!==1||!Array.isArray(p.weeks)||!p.weeks.length||p.weeks.length>12||p.weeks.some(w=>!Array.isArray(w.days)||!w.days.length||w.days.length>7||w.days.some(d=>!Array.isArray(d.exercises)||d.exercises.length>40||d.exercises.some(e=>!['name','target','note','weight','rest'].every(k=>typeof e[k]==='string')))))throw Error();plan=p;storageMessage='Your saved draft is restored.';}}catch{storageMessage='Saved draft unavailable. This plan can still be downloaded.';}
 function save(){try{localStorage.setItem(key,JSON.stringify(plan));status('Draft saved on this device.');}catch{status('Browser saving unavailable. Download your TXT before leaving.');}}
-function changed(){latest=null;$('export-section').hidden=true;$('review-custom').checked=false;save();}
+function changed(){$('import-feedback').hidden=true;latest=null;$('export-section').hidden=true;$('review-custom').checked=false;save();}
 function input(label,value,fn,opts={}){const wrap=el('label',label,opts.cls);const field=el('input');field.value=value;field.type=opts.type||'text';for(const [k,v]of Object.entries(opts))if(!['cls','type'].includes(k))field.setAttribute(k,v);field.addEventListener('input',()=>{fn(field.value);changed();});wrap.append(field);return wrap;}
 function render(){
  $('plan-name').value=plan.title;$('include-rest').checked=plan.includeRest;$('default-rest').value=plan.defaultRest;$('default-rest-label').hidden=!plan.includeRest;
@@ -73,12 +73,16 @@ $('read-source').onclick=()=>{
   sourceCandidate=null;
   host.replaceChildren(el('p','Plan loaded into your builder. Edit it above, or review and export the TXT now.','builder-success'));
   host.append(button('Review & export TXT',preview,'button button-primary'));
-  host.append(button('Undo import',()=>{
+  const undoImport=()=>{
    if(!previousImportDraft)return;
    plan=previousImportDraft;previousImportDraft=null;week=0;changed();render();
    host.replaceChildren(el('p','Import undone. Your previous draft is restored. Review your pasted plan again to reload it.','builder-success'));
-   status('Previous draft restored.');host.focus();
-  }));
+   const feedback=$('import-feedback');feedback.hidden=false;feedback.replaceChildren(el('p','Import undone. Your previous draft is restored.','builder-success'));
+   status('Previous draft restored.');$('builder').scrollIntoView({block:'start'});$('plan-name').focus({preventScroll:true});
+  };
+  host.append(button('Undo import',undoImport));
+  const feedback=$('import-feedback');feedback.hidden=false;
+  feedback.replaceChildren(el('p','Your plan is loaded. Edit the workouts below, then select Review & export.','builder-success'),button('Undo import',undoImport));
   status('Plan loaded. Edit the workouts below, then choose Review & export.');
   const panel=$('paste-plan').querySelector('details');if(panel)panel.open=false;
   $('builder').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
