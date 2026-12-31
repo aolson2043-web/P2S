@@ -1,7 +1,7 @@
 import {newPlan,newDay,newExercise,exportPlan,importPlan} from './workout-builder-core.js';
 import {EXERCISE_GUIDES} from './exercise-guide-names.js';
 const $=id=>document.getElementById(id);const key='p2s-workout-builder-v1';
-let plan=newPlan(),week=0,latest=null,sourceCandidate=null,storageMessage='';
+let plan=newPlan(),week=0,latest=null,sourceCandidate=null,storageMessage='',previousImportDraft=null;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(text,fn,cls='button button-outline')=>{const e=el('button',text,cls);e.type='button';e.addEventListener('click',fn);return e;};
 function status(text){$('draft-status').textContent=text;}
@@ -66,7 +66,25 @@ $('read-source').onclick=()=>{
  for(const w of p.weeks)for(const d of w.days)host.append(el('p',`${d.name}: ${d.exercises.map(e=>`${e.name} (${e.sets} × ${e.target})`).join('; ')}`));
  if(warnings.length){host.append(el('p','Review these source notes and custom exercises before continuing:'));list(host,warnings);}
  host.append(el('p','Loading replaces your browser draft. Exercise loads use your P2S profile units. Read the source and confirm that all workouts and instructions are represented.'));
- host.append(button('Reviewed — load into builder',()=>{if(!sourceCandidate)return;if(confirm('Replace your current browser draft with this reviewed plan?')){plan=sourceCandidate.plan;week=0;changed();render();$('builder').scrollIntoView();$('plan-name').focus();}}));
+ host.append(button('Use this plan in builder',()=>{
+  if(!sourceCandidate)return;
+  previousImportDraft=structuredClone(plan);
+  plan=structuredClone(sourceCandidate.plan);week=0;changed();render();
+  sourceCandidate=null;
+  host.replaceChildren(el('p','Plan loaded into your builder. Edit it above, or review and export the TXT now.','builder-success'));
+  host.append(button('Review & export TXT',preview,'button button-primary'));
+  host.append(button('Undo import',()=>{
+   if(!previousImportDraft)return;
+   plan=previousImportDraft;previousImportDraft=null;week=0;changed();render();
+   host.replaceChildren(el('p','Import undone. Your previous draft is restored. Review your pasted plan again to reload it.','builder-success'));
+   status('Previous draft restored.');host.focus();
+  }));
+  status('Plan loaded. Edit the workouts below, then choose Review & export.');
+  const panel=$('paste-plan').querySelector('details');if(panel)panel.open=false;
+  $('builder').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+  $('plan-name').focus({preventScroll:true});track('workout_builder_import');
+ },'button button-primary'));
  }catch(e){host.append(el('p',e.message,'builder-error'));}host.focus();
 };
 $('builder-app').hidden=false;render();if(storageMessage)status(storageMessage);
+
