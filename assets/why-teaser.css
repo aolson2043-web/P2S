@@ -1,0 +1,7 @@
+.why-teaser{width:min(var(--width,1240px),90%);margin:0 auto;padding:56px 0 8px}
+.why-teaser-copy{padding:38px 42px;border:1px solid var(--line,#293443);border-left:4px solid var(--blue,#359bff);border-radius:16px;background:linear-gradient(140deg,#121b25,#0c131c)}
+.why-teaser h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08;margin:8px 0 18px}
+.why-teaser h2 em{color:var(--blue,#359bff);font-style:normal}
+.why-teaser p:not(.eyebrow){max-width:680px;margin:0 0 24px;color:#c9d2dc;line-height:1.6}
+.why-teaser .button{display:inline-flex}
+@media(max-width:800px){.why-teaser{padding:40px 0 0}.why-teaser-copy{padding:26px 22px}}
