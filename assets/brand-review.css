@@ -1,0 +1,18 @@
+/* P2S brand polish: existing self-hosted OFL-licensed fonts and official artwork. */
+:root{--display:"Saira","Arial Narrow",sans-serif;--blue:#0a84ff;--amber:#f8a808}
+body :is(h1,h2,h3,h4,h5,h6){font-family:"Saira","Arial Narrow",sans-serif;font-variant-caps:small-caps;font-synthesis:small-caps;letter-spacing:-.01em}
+body h1,body .guide-hero h1{font-family:"Saira Stencil One","Saira",sans-serif;font-weight:400;letter-spacing:0;line-height:1.13}
+body .guide-hero h1{font-size:clamp(2.1rem,4.3vw,3.6rem);max-width:940px;text-wrap:balance;overflow-wrap:break-word}
+body .guide-body :is(h2,h3){text-wrap:balance}
+.site-header nav,.brand,.footer-brand,.eyebrow,.button,.text-link,.guide-tag,.guide-toc>p,.guide-table th{font-family:"Saira","Arial Narrow",sans-serif;font-weight:600}
+.brand img,.footer-brand img{object-fit:contain;background:transparent;border-radius:0}
+.site-header nav{flex-wrap:wrap;justify-content:flex-end;gap:6px 18px}
+.site-header .brand{flex-shrink:0}
+.guide-layout{grid-template-columns:minmax(0,1fr) minmax(240px,290px);gap:clamp(24px,4vw,56px)}
+.guide-body,.guide-side{min-width:0}
+.guide-body :is(p,li),.guide-card p{overflow-wrap:break-word}
+.guide-card .text-link,.guide-mini-related a{min-height:44px;display:flex;align-items:center}
+.guide-mini-related a{display:block}
+@media(max-width:1000px){.guide-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.site-header nav{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
